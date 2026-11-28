@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261127/alteriospace/news-27nov/rank.svg)](https://make.fun/bounty/news-image-20261127/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
 [![reward](https://make.fun/badge/news-image-20261127/alteriospace/news-27nov/reward.svg)](https://make.fun/bounty/news-image-20261127?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261127)
 
-The world's news of Friday 27 November 2026 in one picture: 31 stories from 7 regions. Thirteen are drawn as cards and pinned on a world map, each tagged with how sure it is (official, on record, reported). A UTC timeline shows the market closes, and a date check names the stories left out because they happened on another day. The world map is drawn from Natural Earth's public-domain 1:110m land shapes.
+The world's news of Friday 27 November 2026 in one picture: 35 stories from 7 regions. Thirteen are drawn as cards and pinned on a world map, each tagged with how sure it is (official, on record, reported). A UTC timeline shows the market closes, and a date check names the stories left out because they happened on another day. The world map is drawn from Natural Earth's public-domain 1:110m land shapes.
 
 ![Friday 27 November 2026](entry.png)
 
