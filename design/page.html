@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friday 27 November 2026 — the world in one page</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    background: #f6f1e7; color: #16202c;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  /* top strip */
+  .strip { height: 24px; background: #16202c; color: #f6f1e7; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+  .strip b { color: #f2b544; }
+
+  /* masthead */
+  .mast { text-align: center; padding: 4px 10px 0; }
+  .mast h1 { font-family: Georgia, serif; font-weight: 700; font-size: 74px; line-height: 78px; letter-spacing: -1.5px; color: #16202c; }
+  .mast .lead { font-family: Georgia, serif; font-style: italic; color: #a3271f; font-size: 17px; margin-top: 1px; }
+  .chips { display: flex; justify-content: center; gap: 5px; margin: 6px 0 6px; }
+  .chip { font-size: 11px; font-weight: 800; color: #fff; padding: 2px 9px; border-radius: 9px; letter-spacing: .03em; }
+  .c-me { background: #b4432c; } .c-eu { background: #2f5fa8; } .c-am { background: #2c7d5a; }
+  .c-oc { background: #1f8a9a; } .c-af { background: #b07a1e; } .c-gl { background: #5b5f69; } .c-as { background: #8a3f9e; }
+
+  /* card grid */
+  .grid { display: grid; gap: 7px; padding: 0 10px; }
+  .hero { grid-template-columns: 1fr 1fr 1fr 190px; grid-template-rows: 262px; }
+  .small { grid-template-columns: repeat(5, 1fr); grid-template-rows: 186px 186px; margin-top: 9px; }
+  .card { min-height: 0; background: #fffdf8; border: 1px solid #ddd3c2; border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+  .art { position: relative; flex: none; }
+  .hero .art { height: 104px; } .small .art { height: 70px; }
+  .art svg { display: block; width: 100%; height: 100%; }
+  .num { position: absolute; top: 6px; left: 6px; background: #16202c; color: #fff; font-weight: 800; font-size: 12px;
+    border-radius: 10px; padding: 1px 7px 1px 6px; display: flex; gap: 5px; align-items: center; }
+  .num i { font-style: normal; background: #f2b544; color: #16202c; border-radius: 8px; padding: 0 5px; }
+  .tag { position: absolute; bottom: 5px; right: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .05em;
+    padding: 1px 6px; border-radius: 3px; border: 1.5px solid; background: #fffdf8; }
+  .t-off { color: #1d6b43; border-color: #1d6b43; } .t-rep { color: #2f5fa8; border-color: #2f5fa8; }
+  .t-rec { color: #8a3f9e; border-color: #8a3f9e; }
+  .body { padding: 5px 8px 6px; display: flex; flex-direction: column; flex: 1; }
+  .kick { font-size: 10px; font-weight: 800; letter-spacing: .05em; }
+  .hero h2 { font-family: Georgia, serif; font-size: 20px; line-height: 22px; margin: 2px 0 3px; }
+  .small h2 { font-family: Georgia, serif; font-size: 15.5px; line-height: 17.5px; margin: 1px 0 2px; }
+  .txt { font-size: 11.5px; line-height: 14px; color: #3a4553; }
+  .small .txt { font-size: 10.5px; line-height: 12.5px; }
+  .src { margin-top: auto; font-size: 9.5px; color: #7b8594; }
+
+  /* numbers panel */
+  .nums { background: #16202c; color: #f6f1e7; border-radius: 6px; padding: 8px 12px; overflow: hidden; }
+  .nums h3 { color: #f2b544; font-size: 12px; letter-spacing: .08em; margin-bottom: 4px; }
+  .n { border-top: 1px solid #2e3b4b; padding: 4px 0 5px; }
+  .n b { font-family: Georgia, serif; font-size: 28px; line-height: 30px; display: block; }
+  .n span { font-size: 11px; color: #b9c3cf; }
+
+  /* also list + date check */
+  .lower { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 14px; padding: 6px 14px 0; }
+  .lower h4 { grid-column: 1 / -1; font-size: 12px; font-weight: 800; color: #a3271f; letter-spacing: .05em;
+    border-bottom: 2px solid #16202c; padding-bottom: 2px; margin-bottom: 3px; }
+  .li { font-size: 11.5px; line-height: 16.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .li b { display: inline-block; min-width: 20px; color: #fff; font-size: 9.5px; text-align: center; border-radius: 7px; margin-right: 5px; padding: 0 3px; }
+  .li em { font-style: normal; font-weight: 800; }
+  .check { margin: 7px 10px 0; border: 1.5px solid #a3271f; border-radius: 6px; background: #fbebe7; padding: 4px 10px; font-size: 10.5px; line-height: 14px; }
+  .check strong { background: #a3271f; color: #fff; padding: 0 6px; border-radius: 3px; margin-right: 6px; font-size: 10.5px; }
+  .check u { text-decoration: none; color: #a3271f; font-weight: 800; }
+  .foot { display: flex; justify-content: space-between; padding: 5px 14px 0; font-size: 9.5px; color: #5b6573; }
+  .foot b { font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="strip"><span>THE WORLD IN ONE DAY</span><span><b>31 STORIES · 13 PICTURED · 7 REGIONS</b> · EVERY STORY FROM FRIDAY 27 NOVEMBER 2026</span></div>
+
+<div class="mast">
+  <h1>Friday 27 November 2026</h1>
+  <div class="lead">US disables a ship running the Iran blockade · New Zealand's government falls a seat short · UN warns of 16 hunger hotspots</div>
+  <div class="chips">
+    <span class="chip c-me">MIDDLE EAST 4</span><span class="chip c-eu">EUROPE 9</span><span class="chip c-am">AMERICAS 9</span>
+    <span class="chip c-af">AFRICA 2</span><span class="chip c-as">ASIA 3</span><span class="chip c-oc">OCEANIA 1</span><span class="chip c-gl">GLOBAL 3</span>
+  </div>
+</div>
+
+<!-- three lead stories and the day in numbers -->
+<div class="grid hero">
+  <div class="card">
+    <div class="art">
+      <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice">
+        <rect width="300" height="112" fill="#f3c98b"/><rect y="62" width="300" height="50" fill="#2f6f8f"/>
+        <circle cx="250" cy="26" r="13" fill="#fbe3b0"/>
+        <path d="M40 70 h150 l-14 22 h-124 z" fill="#3b3f47"/>
+        <rect x="70" y="52" width="22" height="18" fill="#c24a2c"/><rect x="94" y="52" width="22" height="18" fill="#2f5fa8"/>
+        <rect x="118" y="52" width="22" height="18" fill="#e0a43a"/><rect x="150" y="40" width="22" height="30" fill="#e9e4da"/>
+        <path d="M160 38 q-6 -14 6 -22 q-2 -10 10 -12" stroke="#55585e" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
+        <path d="M225 78 l26 -6 l8 4 l-30 8 z" fill="#d7dde3"/><path d="M196 86 q30 -6 62 -12" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+        <path d="M30 96 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fb3c9" stroke-width="2" fill="none"/>
+      </svg>
+      <span class="num">1 <i>STOPPED</i></span><span class="tag t-rec">ON RECORD</span>
+    </div>
+    <div class="body">
+      <div class="kick" style="color:#b4432c">GULF · IRAN WAR</div>
+      <h2>US says it disabled a ship running the Iran blockade</h2>
+      <div class="txt">The US military says the commercial ship left an Iranian port and ignored warnings to stop.</div>
+      <div class="src">US military · Al Jazeera</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="art">
+      <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice">
+        <rect width="300" height="112" fill="#dfeaf2"/>
+        <g id="seats"></g>
+        
+        <text x="150" y="92" text-anchor="middle" font-family="Georgia" font-size="22" font-weight="700" fill="#16202c">65/130</text>
+      </svg>
+      <span class="num">2 <i>66 NEEDED</i></span><span class="tag t-off">OFFICIAL</span>
+    </div>
+    <div class="body">
+      <div class="kick" style="color:#1f8a9a">WELLINGTON · ELECTION</div>
+      <h2>Final count leaves NZ's coalition a seat short</h2>
+      <div class="txt">Special votes cut PM Luxon's National-ACT-NZ First bloc to 65 of 130 seats, one short of a majority.</div>
+      <div class="src">NZ Electoral Commission</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="art">
+      <svg viewBox="0 0 300 112" preserveAspectRatio="xMidYMid slice">
+        <rect width="300" height="112" fill="#efe2c8"/>
+        <path d="M0 80 q75 -12 150 0 t150 0 v32 h-300 z" fill="#d9c49c"/>
+        <path d="M95 64 h110 q-6 34 -55 34 q-49 0 -55 -34 z" fill="#8a5a33"/><ellipse cx="150" cy="64" rx="55" ry="7" fill="#6e4426"/>
+        <path d="M200 40 l30 -22" stroke="#7b6a55" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#a3271f"><circle cx="40" cy="28" r="5"/><circle cx="62" cy="40" r="5"/><circle cx="258" cy="50" r="5"/><circle cx="276" cy="30" r="5"/><circle cx="24" cy="52" r="5"/></g>
+        <text x="58" y="92" text-anchor="middle" font-family="Georgia" font-size="30" font-weight="700" fill="#a3271f">16</text>
+      </svg>
+      <span class="num">3 <i>UP FROM 13</i></span><span class="tag t-off">OFFICIAL</span>
+    </div>
+    <div class="body">
+      <div class="kick" style="color:#5b5f69">ROME · HUNGER</div>
+      <h2>UN agencies warn hunger will deepen in 16 hotspots</h2>
+      <div class="txt">FAO and WFP's early warning lists 16 places where food insecurity will worsen, up from 13 in June.</div>
+      <div class="src">FAO · WFP</div>
+    </div>
+  </div>
+
+  <div class="nums">
+    <h3>THE DAY IN NUMBERS</h3>
+    <div class="n"><b>65 of 130</b><span>NZ coalition seats; 66 needed</span></div>
+    <div class="n"><b>+26%</b><span>UK energy bills from January</span></div>
+    <div class="n"><b>6–1</b><span>Canada's top court on Bill 21</span></div>
+    <div class="n"><b>290,000</b><span>Canadians ask to expel US envoy</span></div>
+  </div>
+</div>
+
+<!-- ten more pictured stories -->
+<div class="grid small">
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#cfe3ee"/><rect y="44" width="190" height="30" fill="#2f6f8f"/>
+      <path d="M30 46 h90 l-10 14 h-72 z" fill="#3b3f47"/><rect x="48" y="36" width="44" height="10" fill="#e0a43a"/>
+      <g fill="#e0b13a"><path d="M140 40 v-26" stroke="#b58a2a" stroke-width="2"/><ellipse cx="140" cy="16" rx="3" ry="6"/><ellipse cx="136" cy="24" rx="3" ry="5"/><ellipse cx="144" cy="24" rx="3" ry="5"/><ellipse cx="136" cy="32" rx="3" ry="5"/><ellipse cx="144" cy="32" rx="3" ry="5"/></g>
+      <path d="M158 22 q8 -10 16 0 q-8 10 -16 0 z" fill="#fff"/><path d="M170 22 l8 -4" stroke="#fff" stroke-width="2"/>
+    </svg><span class="num">4</span><span class="tag t-rec">ON RECORD</span></div>
+    <div class="body"><div class="kick" style="color:#2f5fa8">KYIV · BLACK SEA</div>
+      <h2>Ukraine offers a sea truce for grain</h2>
+      <div class="txt">Kyiv proposes a Black Sea ceasefire for food exports, a day after two grain ships were hit near Odesa.</div>
+      <div class="src">Ukrainian official · France 24</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#1f2b3a"/>
+      <path d="M60 52 q-22 0 -22 -16 q0 -16 20 -16 q6 -14 26 -14 q22 0 26 18 q20 0 20 14 q0 14 -18 14 z" fill="#5a7da8"/>
+      <rect x="78" y="30" width="26" height="20" rx="3" fill="#f2b544"/><path d="M84 30 v-6 q7 -10 14 0 v6" stroke="#f2b544" stroke-width="4" fill="none"/>
+      <path d="M100 28 l14 -14" stroke="#e2533c" stroke-width="4"/><path d="M110 12 l8 -2 l-2 8" fill="#e2533c"/>
+      <text x="152" y="44" text-anchor="middle" font-family="Helvetica" font-size="11" font-weight="700" fill="#e2533c">BREACH</text>
+    </svg><span class="num">5</span><span class="tag t-rep">REPORTED</span></div>
+    <div class="body"><div class="kick" style="color:#2c7d5a">WASHINGTON · CYBER</div>
+      <h2>Hackers breach the Air Force's cloud</h2>
+      <div class="txt">A US official says the intrusion could have exposed sensitive military data; who did it is unknown.</div>
+      <div class="src">US official · NBC · Reuters</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#e4e9ef"/><rect y="56" width="190" height="18" fill="#9aa3ad"/>
+      <path d="M40 46 h96 q12 0 12 6 q0 6 -12 6 h-96 z" fill="#fff" stroke="#2f5fa8" stroke-width="2"/>
+      <path d="M80 46 l18 -22 h10 l-8 22 z" fill="#2f5fa8"/><path d="M130 46 l10 -12 h6 l-4 12 z" fill="#2f5fa8"/>
+      <g fill="none" stroke="#a3271f" stroke-width="5"><circle cx="160" cy="24" r="14"/><path d="M150 34 l20 -20"/></g>
+    </svg><span class="num">6</span><span class="tag t-rep">REPORTED</span></div>
+    <div class="body"><div class="kick" style="color:#2f5fa8">OSLO · AVIATION</div>
+      <h2>Norse Atlantic grounds its fleet</h2>
+      <div class="txt">The budget long-haul airline halts flights and files for bankruptcy, blaming war-driven fuel costs.</div>
+      <div class="src">DW · company</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#e8dccb"/>
+      <rect x="20" y="30" width="36" height="34" fill="#c9b79c"/><rect x="134" y="26" width="40" height="38" fill="#c9b79c"/>
+      <rect x="66" y="22" width="58" height="42" fill="#f4efe6" stroke="#8b7a62" stroke-width="2"/>
+      <rect x="88" y="30" width="14" height="26" fill="#d43a2f"/><rect x="82" y="36" width="26" height="14" fill="#d43a2f"/>
+      <path d="M118 22 l8 -14 l6 10 l8 -8" stroke="#55585e" stroke-width="4" fill="none" opacity=".6"/>
+      <rect y="64" width="190" height="10" fill="#b8a487"/>
+    </svg><span class="num">7</span><span class="tag t-rep">REPORTED</span></div>
+    <div class="body"><div class="kick" style="color:#b4432c">GAZA · WAR</div>
+      <h2>Strike on an MSF clinic kills 2</h2>
+      <div class="txt">An Israeli strike hit a Doctors Without Borders clinic in Gaza, killing two of its watchmen.</div>
+      <div class="src">Al Jazeera</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#efe7da"/>
+      <path d="M50 26 l45 -18 l45 18 z" fill="#5b5f69"/><rect x="50" y="26" width="90" height="6" fill="#4a4e57"/>
+      <g fill="#e9e4da" stroke="#8b8f97" stroke-width="1"><rect x="56" y="32" width="10" height="30"/><rect x="74" y="32" width="10" height="30"/><rect x="92" y="32" width="10" height="30"/><rect x="110" y="32" width="10" height="30"/><rect x="128" y="32" width="10" height="30"/></g>
+      <rect x="44" y="62" width="102" height="8" fill="#4a4e57"/>
+      <path d="M165 10 l3 6 l5 -2 l-2 6 l4 2 l-8 5 v6 h-4 v-6 l-8 -5 l4 -2 l-2 -6 l5 2 z" fill="#d43a2f"/>
+    </svg><span class="num">8 <i>6–1</i></span><span class="tag t-off">OFFICIAL</span></div>
+    <div class="body"><div class="kick" style="color:#2c7d5a">OTTAWA · RIGHTS</div>
+      <h2>Canada's top court upholds Bill 21</h2>
+      <div class="txt">Quebec may keep most of its ban on religious symbols for public workers, the Supreme Court rules 6–1.</div>
+      <div class="src">Supreme Court of Canada · Guardian</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#e6efe8"/>
+      <rect x="22" y="14" width="18" height="40" fill="#2c7d5a"/><rect x="40" y="14" width="18" height="40" fill="#fff"/><rect x="58" y="14" width="18" height="40" fill="#c8102e"/>
+      <circle cx="49" cy="34" r="5" fill="#a07a3a"/><path d="M22 14 v50" stroke="#55585e" stroke-width="3"/>
+      <rect x="110" y="10" width="34" height="56" rx="6" fill="#16202c"/><rect x="114" y="16" width="26" height="40" fill="#cfe3ee"/>
+      <text x="127" y="40" text-anchor="middle" font-family="Helvetica" font-size="9" font-weight="700" fill="#16202c">DEA</text>
+      <g stroke="#a3271f" stroke-width="5"><path d="M100 8 l54 58"/></g>
+    </svg><span class="num">9</span><span class="tag t-rec">ON RECORD</span></div>
+    <div class="body"><div class="kick" style="color:#2c7d5a">MEXICO CITY · CARTELS</div>
+      <h2>Sheinbaum rejects a DEA tip line</h2>
+      <div class="txt">Mexico's president calls US WhatsApp and Signal tip lines on the Sinaloa cartel interference.</div>
+      <div class="src">Mexican presidency</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#cfe3ee"/><rect y="40" width="190" height="34" fill="#2f6f8f"/>
+      <path d="M50 44 h70 q-6 14 -20 14 h-34 q-12 0 -16 -14 z" fill="#e0a43a"/>
+      <g fill="#16202c"><circle cx="66" cy="38" r="4"/><circle cx="80" cy="37" r="4"/><circle cx="94" cy="38" r="4"/><circle cx="108" cy="38" r="4"/></g>
+      <path d="M140 18 h30 M155 10 v16" stroke="#d43a2f" stroke-width="3"/><path d="M128 22 q27 -16 54 0" stroke="#55585e" stroke-width="2" fill="none"/>
+      <path d="M150 26 l-6 18 M160 26 l6 18" stroke="#55585e" stroke-width="1.5"/>
+    </svg><span class="num">10</span><span class="tag t-off">OFFICIAL</span></div>
+    <div class="body"><div class="kick" style="color:#2f5fa8">CANARY ISLANDS · MIGRATION</div>
+      <h2>Eight found dead on a migrant boat</h2>
+      <div class="txt">Spain's sea rescue airlifted six more people to hospital in serious condition.</div>
+      <div class="src">Salvamento Marítimo · Al Jazeera</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#f4e4d2"/>
+      <g fill="#16202c"><circle cx="30" cy="52" r="7"/><circle cx="56" cy="50" r="7"/><circle cx="84" cy="52" r="7"/><circle cx="112" cy="50" r="7"/><circle cx="140" cy="52" r="7"/><circle cx="166" cy="50" r="7"/></g>
+      <g fill="#16202c"><rect x="22" y="58" width="16" height="16" rx="5"/><rect x="48" y="56" width="16" height="18" rx="5"/><rect x="76" y="58" width="16" height="16" rx="5"/><rect x="104" y="56" width="16" height="18" rx="5"/><rect x="132" y="58" width="16" height="16" rx="5"/><rect x="158" y="56" width="16" height="18" rx="5"/></g>
+      <rect x="40" y="8" width="50" height="24" fill="#fff" stroke="#a3271f" stroke-width="2"/><path d="M65 32 v12" stroke="#7b6a55" stroke-width="3"/>
+      <path d="M58 12 l-6 10 h8 l-6 10" stroke="#e0a43a" stroke-width="3" fill="none"/>
+      <rect x="110" y="10" width="50" height="22" fill="#fff" stroke="#a3271f" stroke-width="2"/><path d="M135 32 v12" stroke="#7b6a55" stroke-width="3"/>
+      <text x="135" y="25" text-anchor="middle" font-family="Helvetica" font-size="10" font-weight="800" fill="#a3271f">$$$</text>
+    </svg><span class="num">11</span><span class="tag t-rep">REPORTED</span></div>
+    <div class="body"><div class="kick" style="color:#2c7d5a">SAN JUAN · PROTEST</div>
+      <h2>Thousands march over power bills</h2>
+      <div class="txt">Puerto Ricans hold a "Day of National Outrage" over record electricity rates and failing services.</div>
+      <div class="src">Al Jazeera</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#e7ecf3"/>
+      <rect x="40" y="12" width="56" height="54" rx="6" fill="#fff" stroke="#16202c" stroke-width="2"/>
+      <rect x="48" y="20" width="40" height="16" fill="#16202c"/><text x="68" y="32" text-anchor="middle" font-family="Helvetica" font-size="11" font-weight="700" fill="#f2b544">+26%</text>
+      <path d="M68 44 l-6 12 h8 l-4 10" stroke="#e0a43a" stroke-width="3" fill="none"/>
+      <path d="M120 58 l16 -14 l14 8 l24 -28" stroke="#a3271f" stroke-width="4" fill="none"/><path d="M168 22 h10 v10" stroke="#a3271f" stroke-width="4" fill="none"/>
+    </svg><span class="num">12 <i>JAN</i></span><span class="tag t-rep">REPORTED</span></div>
+    <div class="body"><div class="kick" style="color:#2f5fa8">LONDON · ENERGY</div>
+      <h2>UK energy bills to jump 26%</h2>
+      <div class="txt">Millions of households face the January rise after an Iran-war surge in gas prices.</div>
+      <div class="src">BBC</div></div>
+  </div>
+
+  <div class="card">
+    <div class="art"><svg viewBox="0 0 190 74" preserveAspectRatio="xMidYMid slice">
+      <rect width="190" height="74" fill="#3f7d3a"/><path d="M0 52 h190" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <g stroke="#fff" stroke-width="1.5" opacity=".6"><path d="M40 0 v74"/><path d="M95 0 v74"/><path d="M150 0 v74"/></g>
+      <ellipse cx="95" cy="34" rx="22" ry="13" fill="#7a4a24" transform="rotate(-25 95 34)"/><path d="M86 34 h18 M90 30 v8 M95 30 v8 M100 30 v8" stroke="#fff" stroke-width="1.5" transform="rotate(-25 95 34)"/>
+      <rect x="50" y="8" width="56" height="20" rx="3" fill="#16202c"/><text x="78" y="22" text-anchor="middle" font-family="Helvetica" font-size="11" font-weight="800" fill="#f2b544">PIT 27</text>
+      <rect x="124" y="8" width="56" height="20" rx="3" fill="#16202c"/><text x="152" y="22" text-anchor="middle" font-family="Helvetica" font-size="11" font-weight="800" fill="#fff">DEN 5</text>
+    </svg><span class="num">13</span><span class="tag t-off">FINAL</span></div>
+    <div class="body"><div class="kick" style="color:#2c7d5a">PITTSBURGH · NFL</div>
+      <h2>Steelers rout Broncos 27–5</h2>
+      <div class="txt">A Black Friday shock win over a Super Bowl contender after a week of turmoil in Pittsburgh.</div>
+      <div class="src">NFL · Sky Sports</div></div>
+  </div>
+</div>
+
+<div class="lower">
+  <h4>ALSO ON FRIDAY 27 NOVEMBER — 18 MORE STORIES</h4>
+  <div>
+    <div class="li"><b class="c-eu">14</b><em>Madrid</em> Last rallies before Spain's Sunday vote</div>
+    <div class="li"><b class="c-eu">15</b><em>Brussels</em> Belgium orders Google to halt data centre</div>
+    <div class="li"><b class="c-eu">16</b><em>Walldorf</em> SAP weighs 10,000+ job cuts for AI</div>
+    <div class="li"><b class="c-eu">17</b><em>Nottingham</em> Forest beat Chelsea 3–2</div>
+    <div class="li"><b class="c-as">18</b><em>Tokyo</em> Core inflation in the capital hits 2.9%</div>
+    <div class="li"><b class="c-as">19</b><em>Shanghai</em> Chinese shares surge; CSI 300 +4.2%</div>
+  </div>
+  <div>
+    <div class="li"><b class="c-am">20</b><em>Ottawa</em> 290,000 sign to expel US envoy Hoekstra</div>
+    <div class="li"><b class="c-am">21</b><em>San José</em> Costa Rica bars UN's Albanese</div>
+    <div class="li"><b class="c-am">22</b><em>Washington</em> NIH studies tie glyphosate to cancer</div>
+    <div class="li"><b class="c-am">23</b><em>Seattle</em> Study: 2 in 3 Amazon deals no cheaper</div>
+    <div class="li"><b class="c-as">24</b><em>Singapore</em> Nvidia pauses servers to 4 SE Asian states</div>
+    <div class="li"><b class="c-eu">25</b><em>London</em> AI errors hit 25+ court cases this year</div>
+  </div>
+  <div>
+    <div class="li"><b class="c-af">26</b><em>Kinshasa</em> Ebola cases pass 12,000; 5,904 dead</div>
+    <div class="li"><b class="c-af">27</b><em>Lusaka</em> Twice-yearly HIV shot reaches Zambia</div>
+    <div class="li"><b class="c-me">28</b><em>Gaza</em> 1 in 8 children stunted, report says</div>
+    <div class="li"><b class="c-me">29</b><em>Hodeidah</em> Yemen food in markets, out of reach</div>
+    <div class="li"><b class="c-gl">30</b><em>Global</em> Agencies warn of "The Com" network</div>
+    <div class="li"><b class="c-gl">31</b><em>Zurich</em> FIFA says hackers stole some data</div>
+  </div>
+</div>
+
+<div class="check"><strong>DATE CHECK</strong>Left out because they happened on an earlier day: EU budget summit ends with no deal <u>Thu 26</u> · Kuwait drone kills 2 Italians <u>Thu 26</u> · Cairo tanker fire <u>Thu 26</u> · Kenyan cult leader convicted <u>Thu 26</u> · Guinea-Bissau delays vote to 2028 <u>Thu 26</u> · US Thanksgiving storm outages <u>Thu 26</u> · Ibiza diesel tanker <u>Thu 26</u></div>
+
+<div class="foot">
+  <span><b style="color:#1d6b43">OFFICIAL</b> an authority's own count or ruling · <b style="color:#8a3f9e">ON RECORD</b> a named side's statement · <b style="color:#2f5fa8">REPORTED</b> carried by named outlets · <b style="color:#1d6b43">FINAL</b> result</span>
+  <span>Drawn illustrations, not photographs · all stories: Fri 27 Nov 2026</span>
+</div>
+
+<script>
+  // The parliament arc of card 2: 130 seats, the 65 of the governing bloc in its colours.
+  const g = document.getElementById('seats');
+  const rows = [16, 22, 27, 31, 34];
+  const radii = [38, 47, 56, 65, 74];
+  let n = 0;
+  const seats = [];
+  for (let r = 0; r < rows.length; r++) {
+    for (let i = 0; i < rows[r]; i++) {
+      const a = Math.PI - (Math.PI * (i + 0.5)) / rows[r];
+      seats.push({ a, x: 150 + radii[r] * 1.55 * Math.cos(a), y: 98 - radii[r] * Math.sin(a) * 1.12 });
+    }
+  }
+  seats.sort((p, q) => q.a - p.a);
+  for (const s of seats) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', s.x.toFixed(1));
+    c.setAttribute('cy', s.y.toFixed(1));
+    c.setAttribute('r', '3.6');
+    c.setAttribute('fill', n < 65 ? '#2f5fa8' : '#b9c3cf');
+    g.appendChild(c);
+    n++;
+  }
+</script>
+</body>
+</html>
